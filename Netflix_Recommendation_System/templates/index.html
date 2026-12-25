@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="UTF-8">
+	<title>Netflix Recommendation System</title>
+	<link rel="stylesheet" href="{{ url_for('static', filename='style/style.css') }}" />
+	
+</head>
+<body>
+	<div class="main-card">
+		<h1>Netflix Recommendation System</h1>
+		<form action="{{ url_for('getvalue') }}" method="POST">
+			<div class="form-group">
+				<label for="moviename">ENTER A TV-SHOW/MOVIE NAME THAT YOU JUST WATCHED</label>
+				<input type="text"	id="moviename" name="moviename" placeholder="e.g., Stranger Things,3 Idiots..." required>
+		    </div>
+		    <button type="submit">Get Recommendations</button> 
+	    </form>
+	</div>
+</body>
+</html>
+  

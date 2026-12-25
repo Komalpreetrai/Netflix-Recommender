@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Recommendations</title>
+	<link rel="stylesheet" href="{{ url_for('static', filename='style/result.css') }}" />
+</head>
+<body>
+  <div class="page">
+    {% if error %}
+            <h1 class="error-heading">Movie Not Found</h1>
+            <div class="error-container">
+                <p>{{ error }}</p>
+            </div>
+        <!-- Otherwise, display the movie recommendation tables normally -->
+    {% else %}
+            <h1>Here are your recommendations....</h1>
+            <div class="table-container">
+                {% for table in tables %}
+                    <h2>{{ titles[loop.index] }}</h2>
+                    {{ table|safe }}
+                {% endfor %}
+            </div>
+    {% endif %}
+    <div class="action-container">
+      <a href="{{ url_for('index') }}" class="back-btn">Search Another Movie</a>
+    </div>
+  </div>
+</body>
+</html>
